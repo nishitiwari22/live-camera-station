@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live AI Camera Station</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">◉</span><div><strong>LIVE AI CAMERA STATION</strong><small>Computer Vision • Object Recognition</small></div></div>
+    <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Model not loaded</span></div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">AI INNOVATION DAY · GRADES 7–8</p>
+        <h1>Show an object.<br><span>Let AI identify it.</span></h1>
+        <p class="sub">Hold an everyday object in front of the camera. The AI model detects it, draws a box around it, and estimates how confident it is.</p>
+      </div>
+      <div class="how-card"><div class="how-number">01</div><div><b>Point</b><small>Show one object clearly</small></div><div class="how-number">02</div><div><b>Detect</b><small>AI analyses the image</small></div><div class="how-number">03</div><div><b>Learn</b><small>Read the label & score</small></div></div>
+    </section>
+
+    <section class="workspace">
+      <div class="camera-panel panel">
+        <div class="panel-heading"><div><span class="live-tag">● LIVE VIEW</span><h2>Camera feed</h2></div><span id="cameraState" class="muted">Camera is off</span></div>
+        <div class="video-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div id="placeholder" class="placeholder"><div class="camera-symbol">◉</div><b>Your camera view will appear here</b><span>Allow camera access when your browser asks.</span></div>
+        </div>
+        <div class="controls">
+          <button id="startBtn" class="primary">Start camera & AI</button>
+          <button id="stopBtn" class="secondary" disabled>Stop camera</button>
+          <label class="toggle"><input id="boxesToggle" type="checkbox" checked /> Show detection boxes</label>
+        </div>
+        <p class="hint">Tip: Use good lighting, a plain background, and hold the object 30–60 cm from the camera.</p>
+      </div>
+
+      <aside class="results-panel panel">
+        <div class="panel-heading"><div><span class="eyebrow">AI OUTPUT</span><h2>What AI sees</h2></div><span class="ai-chip">COCO-SSD</span></div>
+        <div id="mainResult" class="main-result empty">
+          <div class="result-icon">✦</div><div><b>Waiting for an object</b><span>Start the camera and show an object.</span></div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><span>TOP CONFIDENCE</span><strong id="confidence">—</strong><small>Model's confidence estimate</small></div>
+          <div class="metric"><span>OBJECTS FOUND</span><strong id="objectCount">0</strong><small>In the current frame</small></div>
+        </div>
+        <h3 class="list-title">Detected objects</h3>
+        <div id="detections" class="detections"><p class="muted">No detections yet.</p></div>
+        <div class="note"><b>Remember:</b> Confidence is not a guarantee that the answer is correct. It is the model's score for a prediction.</div>
+      </aside>
+    </section>
+
+    <section class="learning panel">
+      <div><span class="eyebrow">STUDENT CORNER</span><h2>How does it work?</h2></div>
+      <div class="learning-grid">
+        <article><span>1</span><b>Capture</b><p>The camera captures frames from the live video.</p></article>
+        <article><span>2</span><b>Predict</b><p>A pre-trained machine-learning model looks for familiar object patterns.</p></article>
+        <article><span>3</span><b>Classify</b><p>The model returns a label and a confidence score for each detection.</p></article>
+        <article><span>4</span><b>Display</b><p>The webpage draws a bounding box and displays the results.</p></article>
+      </div>
+      <p class="fineprint">This demo uses the COCO-SSD model. It recognises a fixed set of common object categories; it does not learn new objects during this demonstration.</p>
+    </section>
+    <footer>Built as a classroom demonstration · Camera frames are processed in your browser and are not uploaded by this app.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
